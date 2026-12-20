@@ -1,0 +1,31 @@
+{
+  "product": "AT-200ProII",
+  "specimen": "bench-200",
+  "firmware": "8822cc8:dirty",
+  "wiring": "KC901C+ port 1 to input and ANT2 to port 2. Same bench path as 600. No radio in RF path.",
+  "antenna": 0,
+  "instrument": {
+    "model": "KC901C+",
+    "calibration": "off",
+    "start_hz": 1840000,
+    "stop_hz": 51840000,
+    "step_hz": 100000
+  },
+  "firmware_source": "00dd5bfb25e02666718c7e4ba2c7c1e6790d2c64",
+  "firmware_sha256": "9b4225aea3d187e55858cc7e101ac44c2caf2ebf85f9980cd599aad2c2d5c89b",
+  "processor": "18F57K42",
+  "notes": [
+    "Compiled before committing the read-only relays get command. Firmware version is the observed JUDI and debug identity.",
+    "TunerLab capture.plan and acquire on Servitor; independent raw 1 Mbaud console using version, relays setall and relays get. A0 = ANT2. Cal off, S21 lowlo, 500 intervals.",
+    "Operator observed two coils extremely close together on this specimen; exact numbering not verified.",
+    "attempts/L-1.log: stopped after 31 traces on missed JUDI RF response; bypass restored. Main series retries missed replies with fresh RX and RF checks and permits debug judi reset after two consecutive missed RF replies."
+  ],
+  "sha256": {
+    "attempts/L-1.log": "fd3565cd358943aace7a2fcc254a423c63e0a6dea488020089c3d74c75fa31f7",
+    "banks/C0.log": "376b6644ae0f8ecacb194ad06592637becabbad6de529fad0740c32a46b3bf83",
+    "banks/C1.log": "870fe4ffb41115ac192dc698d1e8d38e9008967cb0a3de39cc7179e051aab8e2",
+    "banks/L.log": "5e93c86c57e9fed5add6ca450e44c976bddfd78d6b75c12cacae0944eb6a51bb",
+    "mixed/s11.log": "b5fc01ee178b5f96332bae2f29197f258c7a995d451fbde80df069bc7f9c6a63",
+    "mixed/s21.log": "6ac2d3c48b3315d43411853b873a4be60b228b315e6cb020ebabc47d590a90cd"
+  }
+}
