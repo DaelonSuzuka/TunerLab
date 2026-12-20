@@ -1,0 +1,13 @@
+{
+  "product": "AT-600ProII",
+  "specimen": "bench-600 (serial not recorded)",
+  "date": "2026-12-18",
+  "firmware": "Development ADC probe, exact revision not recorded here",
+  "wiring": "Radio through external meter and tuner to load; 14.0002 MHz, radio set to 10 W.",
+  "instrument": {
+    "model": "Alpha 4510A"
+  },
+  "notes": [
+    "Blind four-state experiment, not VNA traces. Device identifiers replaced with instrument names."
+  ]
+}

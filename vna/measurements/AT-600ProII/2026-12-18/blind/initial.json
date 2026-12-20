@@ -1,0 +1,515 @@
+{
+  "mask": 0,
+  "start": 1797591852.7684,
+  "end": 1797591855.1743455,
+  "stop": "ok",
+  "frames": [
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.067361,
+          "frequency": 13.991158,
+          "reverse": 0.520367,
+          "swr": 1.55478,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297455,
+      "time": 1797591853.4950917
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.074609,
+          "frequency": 13.990799,
+          "reverse": 0.517856,
+          "swr": 1.554047,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297461,
+      "time": 1797591853.7670312
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.067252,
+          "frequency": 13.99062,
+          "reverse": 0.520003,
+          "swr": 1.555025,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297467,
+      "time": 1797591854.064831
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.067234,
+          "frequency": 13.99053,
+          "reverse": 0.5218,
+          "swr": 1.556005,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297473,
+      "time": 1797591854.3434196
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.067222,
+          "frequency": 13.990486,
+          "reverse": 0.519284,
+          "swr": 1.554047,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297479,
+      "time": 1797591854.6304524
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.064596,
+          "frequency": 13.990463,
+          "reverse": 0.518787,
+          "swr": 1.553792,
+          "temperature": 70.474997
+        }
+      ],
+      "seq": 297485,
+      "time": 1797591854.9019878
+    }
+  ],
+  "alpha": [
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297370,
+      "time": 1797591850.1550453
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297376,
+      "time": 1797591850.4271314
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297382,
+      "time": 1797591850.6990108
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297388,
+      "time": 1797591850.985931
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297394,
+      "time": 1797591851.258205
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297400,
+      "time": 1797591851.5297573
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297411,
+      "time": 1797591851.8172307
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297418,
+      "time": 1797591852.0893023
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297424,
+      "time": 1797591852.3605065
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.99331,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297433,
+      "time": 1797591852.6482842
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.020793,
+          "frequency": 13.99331,
+          "reverse": 0.521047,
+          "swr": 1.556987,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297443,
+      "time": 1797591852.9206445
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.067511,
+          "frequency": 13.991875,
+          "reverse": 0.519298,
+          "swr": 1.555759,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297449,
+      "time": 1797591853.207412
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.067361,
+          "frequency": 13.991158,
+          "reverse": 0.520367,
+          "swr": 1.55478,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297455,
+      "time": 1797591853.4950917
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.074609,
+          "frequency": 13.990799,
+          "reverse": 0.517856,
+          "swr": 1.554047,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297461,
+      "time": 1797591853.7670312
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.067252,
+          "frequency": 13.99062,
+          "reverse": 0.520003,
+          "swr": 1.555025,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297467,
+      "time": 1797591854.064831
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.067234,
+          "frequency": 13.99053,
+          "reverse": 0.5218,
+          "swr": 1.556005,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297473,
+      "time": 1797591854.3434196
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.067222,
+          "frequency": 13.990486,
+          "reverse": 0.519284,
+          "swr": 1.554047,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297479,
+      "time": 1797591854.6304524
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.064596,
+          "frequency": 13.990463,
+          "reverse": 0.518787,
+          "swr": 1.553792,
+          "temperature": 70.474997
+        }
+      ],
+      "seq": 297485,
+      "time": 1797591854.9019878
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 11.064589,
+          "frequency": 13.990451,
+          "reverse": 0.520581,
+          "swr": 1.555749,
+          "temperature": 70.474997
+        }
+      ],
+      "seq": 297491,
+      "time": 1797591855.1897514
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 7.382455,
+          "frequency": 13.990451,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.474997
+        }
+      ],
+      "seq": 297497,
+      "time": 1797591855.4618547
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.990451,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.474997
+        }
+      ],
+      "seq": 297503,
+      "time": 1797591855.7485356
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.990451,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.474997
+        }
+      ],
+      "seq": 297510,
+      "time": 1797591856.0204484
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.990451,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.474997
+        }
+      ],
+      "seq": 297516,
+      "time": 1797591856.2925098
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.990451,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297522,
+      "time": 1797591856.5803432
+    },
+    {
+      "device": "Alpha4510A",
+      "signal": "update",
+      "args": [
+        {
+          "forward": 1.9e-05,
+          "frequency": 13.990451,
+          "reverse": 0.0,
+          "swr": 1.0,
+          "temperature": 70.5875
+        }
+      ],
+      "seq": 297532,
+      "time": 1797591856.852439
+    }
+  ],
+  "tx": [
+    {
+      "device": "TS-480",
+      "signal": "keyed",
+      "args": [],
+      "seq": 297442,
+      "time": 1797591852.9177105
+    }
+  ],
+  "rx": [
+    {
+      "device": "TS-480",
+      "signal": "unkeyed",
+      "args": [],
+      "seq": 297406,
+      "time": 1797591851.5985916
+    },
+    {
+      "device": "TS-480",
+      "signal": "unkeyed",
+      "args": [],
+      "seq": 297430,
+      "time": 1797591852.5136216
+    },
+    {
+      "device": "TS-480",
+      "signal": "unkeyed",
+      "args": [],
+      "seq": 297509,
+      "time": 1797591855.9912949
+    },
+    {
+      "device": "TS-480",
+      "signal": "unkeyed",
+      "args": [],
+      "seq": 297528,
+      "time": 1797591856.6924083
+    }
+  ],
+  "state": "(C0, L0, Z0, A0)"
+}

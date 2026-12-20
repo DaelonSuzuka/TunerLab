@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<stdin>", line 68, in <module>
+  File "~/.local/share/uv/python/cpython-3.14.0-linux-x86_64-gnu/lib/python3.14/socket.py", line 870, in create_connection
+    raise exceptions[0]
+  File "~/.local/share/uv/python/cpython-3.14.0-linux-x86_64-gnu/lib/python3.14/socket.py", line 855, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out

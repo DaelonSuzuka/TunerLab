@@ -1,0 +1,13 @@
+TCP connected
+hello b'$start,id\n$[instrument-id]\n$end\n'
+$s11,init b''
+RESTORED (C0, L0, Z0, A0)
+$s11,stop b''
+local sent b''
+Traceback (most recent call last):
+  File "<stdin>", line 45, in <module>
+  File "<stdin>", line 21, in idlecheck
+  File "<stdin>", line 9, in get
+  File "~/.local/share/uv/python/cpython-3.14.0-linux-x86_64-gnu/lib/python3.14/queue.py", line 212, in get
+    raise Empty
+_queue.Empty

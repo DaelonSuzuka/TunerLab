@@ -1,0 +1,35 @@
+{
+  "product": "AT-600ProII",
+  "specimen": "bench-600 (serial not recorded)",
+  "date": "2026-12-19",
+  "firmware": "Development ADC probe with JUDI reset; bench image SHA256 f157369eae2c79a776ba45c6e02481999d8c2a25befab2847380a5f02b74df62 for banks and mixed. Earlier reflection runs preceded that change.",
+  "antenna": 0,
+  "wiring": "KC901C+ port 1 to tuner input, ANT2 path to port 2 for banks/mixed and individual resonance. Earlier reflection/coupling: DTS-6 and three loads instead of port 2.",
+  "instrument": {
+    "model": "KC901C+",
+    "calibration": "off",
+    "start_hz": 1840000,
+    "stop_hz": 51840000,
+    "step_hz": 100000
+  },
+  "input_z": 0,
+  "notes": [
+    "Grid and calibration refer to banks/mixed. S21 lowlo, RI, 500 intervals. Z0 input inferred from mixed S11; not a calibrated reference plane.",
+    "Banks and mixed logs are byte-for-byte captures including retries. Early capture used a debug ADC check after unanswered JUDI requests. See attempts/ for partial or pilot runs excluded from reduction.",
+    "coupling/forward.log and reverse.log: 3 loads, 27 frequencies, triplicates, 1.0002–14.0002 MHz. reflection/ includes exploratory and failed runs; resonance/individual.log spans 1–61 MHz. Instrument ID and local home paths omitted in legacy diagnostics."
+  ],
+  "sources": {
+    "banks/L.log": "L2.log",
+    "banks/C0.log": "C02.log",
+    "banks/C1.log": "C12.log",
+    "mixed/s21.log": "s21c.log",
+    "mixed/s11.log": "s11b.log"
+  },
+  "sha256": {
+    "banks/L.log": "54c055410b0ec7733e58fc2d14da1bdf54e488d5cb6d8e0f02b14a01b40823ab",
+    "banks/C0.log": "4291cc8e555af73bfff881f19d44dbc73234bc3fd2f670656368ce42d48cee4e",
+    "banks/C1.log": "75f9be6dea03cacf276dc348b1433b6da6d223ce6594e604949274d718a1af1f",
+    "mixed/s21.log": "552dc1677a5020712d2738c1f354cb713fdcadc156c6ab2ecbd1a138923f4844",
+    "mixed/s11.log": "e51b198e8615ee02726cfbae26430f53a4fd37eee9f48f18d48f2d0ed2d61975"
+  }
+}

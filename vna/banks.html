@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>__LABEL__ · relay order</title><style>
+body{margin:auto;max-width:1150px;padding:16px;font:16px/1.45 system-ui;background:#101820;color:#ebeff2}h1{font-size:1.45rem;margin:6px 0 12px}button,select{padding:6px 10px;margin:3px;border:1px solid #475567;border-radius:5px;background:#172636;color:inherit;font:inherit;cursor:pointer}button.on{background:#75ded1;color:#101820}input{accent-color:#75ded1;vertical-align:middle;margin:0 10px}#hz{width:55%}#mhz,b{color:#75ded1}section{padding:9px 0}canvas{width:100%;display:block;touch-action:pan-y}p,footer{color:#b9c9d3;margin:6px 0}#readout{font:15px/1.6 monospace;min-height:3.2em}em{color:#ff816c;font-style:normal}strong{color:#efc779}footer{font-size:.91em}summary{cursor:pointer}</style>
+<h1>__LABEL__ · Does one more click give you more?</h1>
+<div id="freqs"></div><section><input type=range min=0 max=500 value=163 id=hz aria-label="Frequency"><b id=mhz></b></section>
+<select id=bank aria-label=Bank><option>Inductors</option><option selected>Capacitors · Z0</option><option>Capacitors · Z1</option></select>
+<select id=view aria-label=Measurement><option>Equivalent L / C</option><option selected>S21 phase</option><option>S21 magnitude</option></select>
+<label><input id=limited type=checkbox>Search range only</label>
+<p id=counts></p><canvas height=380 width=1100 id=graph></canvas><div id=readout></div>
+<p>Pick a register on either graph to follow it through frequency. The dotted line is the previous register.</p>
+<canvas height=240 width=1100 id=spectrum></canvas>
+<footer><em>Red marks</em>: equivalent L or C stepped down in both passes. <strong>Gold</strong>: step direction disagreed. Shaded region: above the reference search ceiling at this frequency. Curves show the two passes separately; the frequency view shows their mean. Near a deep notch, use magnitude and phase, not the height of the equivalent spike.
+<details><summary>What this measures</summary><p>KC901C+ · S21, calibration off, 1.84–51.84 MHz in 100 kHz steps. Each bank counted up and down with the other bank at zero. For each state, r = S21 / interpolated complex zero, with zero taken in the same Z position. Phase and dB are relative to this reference. Assuming a single series element or shunt element between matched 50 Ω ports, X = 100 Im(1/r) Ω or B = 0.04 Im(1/r) S. Divide by 2πf to get apparent L or C. These are fixture-dependent proxies, not de-embedded component values. Repeated direction does not rule out systematic error. Reference overlay (not a measurement of firmware limits): L31 from 20 MHz, C31 from 30 MHz; 127 below. They limit the normal search, not manual relay control.</p></details></footer>
+<script>
+const data=DATA_HERE,marks=[0,19,35,53,83,123,163,194,231,266,483], bands=[160,80,60,40,30,20,17,15,12,10,6];
+const el=id=>document.getElementById(id),hz=el('hz'),bank=el('bank'),view=el('view'),limited=el('limited'),graph=el('graph'),spec=el('spectrum');let n=64;
+const f=i=>(1.84+i/10).toFixed(2),fmt=x=>+x.toPrecision(4),aqua='#75ded1',gold='#efc779',red='#ff816c',ink='#b9c9d3',grid='#324555';
+const ceil=(b,i)=>+f(i)>=(b?30:20)?31:127;
+marks.forEach((i,j)=>{let e=document.createElement('button');e.textContent=bands[j]+'m';e.onclick=()=>{hz.value=i;draw()};el('freqs').append(e)});
+function plot(canvas,end,lines,pick,ceiling,flags,units,spectral){
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.font='15px system-ui';
+ let vals=lines.flat(),lo=Math.min(0,...vals),hi=Math.max(0,...vals);if(lo===hi)hi++;
+ let X=j=>94+j/end*(w-121),Y=v=>h-41-(v-lo)/(hi-lo)*(h-80);
+ const line=(x,y,x2,y2,col,width=1)=>{ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke()};
+ if(ceiling<end){ctx.fillStyle='#243443';ctx.fillRect(X(ceiling+.5),28,X(end)-X(ceiling+.5),h-57)}
+ ctx.fillStyle=ink;ctx.textAlign='right';ctx.fillText(units,84,19);
+ for(let j=0;j<=4;j++){let v=lo+j*(hi-lo)/4;line(X(0),Y(v),X(end),Y(v),grid);ctx.fillText(fmt(v),84,Y(v)+5)}
+ line(X(0),Y(0),X(end),Y(0),'#617587');ctx.textAlign='center';
+ for(let j=0;j<=end;j+=spectral?50:(end>31?8:4)){line(X(j),28,X(j),h-32,grid);ctx.fillText(spectral?f(j):j,X(j),h-9)}
+ if(!spectral)ctx.fillText(end,X(end),h-9);
+ lines.forEach((row,p)=>{ctx.setLineDash(p?[5,4]:[]);ctx.beginPath();row.forEach((v,j)=>ctx.lineTo(X(j),Y(v)));ctx.strokeStyle=p?(spectral?ink:'#e3f1f8'):aqua;ctx.lineWidth=p?1.2:2.5;ctx.stroke()});ctx.setLineDash([]);
+ line(X(pick),24,X(pick),h-32,gold);ctx.fillStyle=gold;ctx.fillText(spectral?f(pick):pick,X(pick),17);
+ flags.forEach((c,j)=>{if(c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(X(j),Y(lines[0][j]),4,0,Math.PI*2);ctx.fill()}})
+ canvas.onpointerdown=e=>{const r=canvas.getBoundingClientRect(),j=Math.max(0,Math.min(end,Math.round(((e.clientX-r.left)*w/r.width-94)/(w-121)*end)));if(spectral)hz.value=j;else n=j;draw()};
+}
+function draw(){let b=bank.selectedIndex,v=view.selectedIndex,i=+hz.value,lim=ceil(b,i),end=limited.checked?lim:127,d=data[b],units=[b?'pF':'µH','deg','dB'][v];n=Math.min(n,end);
+ el('mhz').textContent=f(i)+' MHz';Array.from(el('freqs').children).forEach((e,j)=>e.classList.toggle('on',i===marks[j]));
+ const range=Array.from({length:end+1},(_,j)=>j),step=(p,j)=>d[0][p][j][i]-d[0][p][j-1][i];
+ const flags=range.map(j=>{if(!j)return null;let a=step(0,j),c=step(1,j);return a<0&&c<0?red:a>0&&c>0?null:gold});
+ const down=range.filter(j=>flags[j]===red);el('counts').innerHTML=`<em>${down.length} repeatable down-steps</em> · ${down.filter(j=>j<=lim).length} inside 0–${lim} · <strong>${flags.filter(c=>c===gold).length} unresolved</strong> · ${range.filter(j=>d[0].every(r=>r[j][i]<0)).length} negative equivalents shown`;
+ plot(graph,end,d[v].map(r=>range.map(j=>r[j][i])),n,lim,flags,units,false);
+ const pair=j=>d.map((a,q)=>a.map(r=>fmt(r[j][i])).join(' / ')+[' '+(b?'pF':'µH'),'°',' dB'][q]).join(' · ');
+ el('readout').innerHTML=(n?`${n-1} → ${pair(n-1)}<br>`:'')+`<b>${n} → ${pair(n)}</b> &nbsp; (up / down)`;
+ const sweep=j=>d[v][0][j].map((x,k)=>{let y=d[v][1][j][k];return v===1&&Math.abs(x-y)>180?x:(x+y)/2});
+ plot(spec,500,n?[sweep(n),sweep(n-1)]:[sweep(n)],i,500,[],units,true);
+}
+[hz,bank,view,limited].forEach(e=>e.oninput=draw);draw();</script></html>
