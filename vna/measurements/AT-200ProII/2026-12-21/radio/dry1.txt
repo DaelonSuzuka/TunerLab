@@ -1,0 +1,10 @@
+Ready {'product': 'AT-200ProII', 'firmware': 'dry200.1', 'antenna': 0} (C0, L0, Z0, A0) 1
+DRY ready
+N1 (C1, L2, Z0, A0)(C1, L2, Z0, A0)(C0, L0, Z0, A0)(C1, L2, Z0, A0)
+N2 (C1, L4, Z0, A0)(C1, L4, Z0, A0)(C1, L2, Z0, A0)(C1, L2, Z0, A0)
+N16 (C3, L1, Z0, A0)(C3, L1, Z0, A0)(C160, L63, Z176, A54)(C160, L63, Z176, A54)
+DRY 16 16 0 0 (C0, L0, Z0, A0)
+N1 (C1, L2, Z0, A0)(C1, L2, Z0, A0)(C0, L0, Z0, A0)(C1, L2, Z0, A0)
+N2 (C2, L4, Z0, A0)(C2, L4, Z0, A0)(C1, L2, Z0, A0)(C1, L2, Z0, A0)
+DRY 0 60 32 1 (C2, L4, Z1, A0)
+(C0, L0, Z0, A0)
