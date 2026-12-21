@@ -6,7 +6,7 @@ body{max-width:1060px;margin:auto;padding:1em;background:#101d29;color:#dceafb;f
 <h1>One relay code, two boards</h1>
 <p id="a"></p><p id="b"></p>
 <select id="bank" aria-label="Bank"></select> <select id="freq" aria-label="Frequency"></select>
-<label>Code <input type="range" min="0" max="127" value="64" id="code"></label>
+<label>Code <input type="range" min="0" max="__LAST__" value="64" id="code"></label>
 <p id="reading"></p><canvas width="1080" height="340" id="topplot"></canvas>
 <p id="diff"></p><canvas width="1080" height="225" id="bottomplot"></canvas>
 <small>Top: apparent L or C relative to bypass. Each color shows the up and down passes. Bottom: absolute difference of complex mean S21 ratios (white) and the larger within-run difference (salmon). Compare like relay codes, not necessarily like physical topologies. No de-embedding or detector model. The repeat spread is not an error bound.</small>
@@ -16,13 +16,13 @@ $('a').textContent='A · '+data.names[0];$('b').textContent='B · '+data.names[1
 data.banks.forEach(b=>$('bank').add(new Option(b)));data.freq.forEach(f=>$('freq').add(new Option(f+' MHz')));$('freq').selectedIndex=5;
 function plot(id,series,inks,n){
  const cv=$(id),ctx=cv.getContext('2d'),lo=Math.min(0,...series.flat()),hi=Math.max(0,...series.flat()),h=cv.height;
- const x=i=>95+960*i/127,y=v=>h-32-(h-52)*(v-lo)/(hi-lo||1);
+ const x=i=>95+960*i/__LAST__,y=v=>h-32-(h-52)*(v-lo)/(hi-lo||1);
  ctx.clearRect(0,0,cv.width,h);ctx.font='17px system-ui';ctx.fillStyle='#acbfd2';
  function line(points,ink){ctx.strokeStyle=ink;ctx.beginPath();points.forEach(([a,b])=>ctx.lineTo(a,b));ctx.stroke()}
  for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4;line([[95,y(v)],[1055,y(v)]],'#30485c');ctx.fillText(v.toPrecision(3),5,y(v)+5)}
- for(let j=0;j<128;j+=16)ctx.fillText(j,x(j)-6,h-6);ctx.fillText('127',1031,h-6);
+ for(let j=0;j<__LAST__;j+=(__LAST__+1)/8)ctx.fillText(j,x(j)-6,h-6);ctx.fillText('__LAST__',1031,h-6);
  line([[x(n),8],[x(n),h-26]],'#e2eeee');series.forEach((row,i)=>{ctx.lineWidth=2;line(row.map((v,k)=>[x(k),y(v)]),inks[i]);ctx.fillStyle=inks[i];ctx.beginPath();ctx.arc(x(n),y(row[n]),4,0,2*Math.PI);ctx.fill()});
- cv.onpointerdown=e=>{let r=cv.getBoundingClientRect();$('code').value=Math.round(((e.clientX-r.left)*1080/r.width-95)*127/960);draw()};
+ cv.onpointerdown=e=>{let r=cv.getBoundingClientRect();$('code').value=Math.round(((e.clientX-r.left)*1080/r.width-95)*__LAST__/960);draw()};
 }
 function draw(){let k=$('bank').selectedIndex,j=$('freq').selectedIndex,n=+$('code').value,at=rows=>rows.map(r=>r[j]);
  let lines=data.equiv.flatMap(board=>board[k].map(at)),d=at(data.delta[k]),spread=at(data.repeat[k]);

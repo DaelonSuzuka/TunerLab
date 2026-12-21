@@ -20,8 +20,11 @@ def compare(left, right):
     names, samples = [], []
     for run in runs:
         meta = manifest(run)
-        names.append(f'{meta["product"]} · {meta["specimen"]} · {run.name} · A{meta["antenna"]}')
+        output = 'single output' if meta['antenna'] is None else f'A{meta["antenna"]}'
+        names.append(f'{meta["product"]} · {meta["specimen"]} · {run.name} · {output}')
         samples.append(banks(run, meta)[:, :, :, MARKS])
+    common = min(s.shape[2] for s in samples)
+    samples = [s[:, :, :common] for s in samples]
     values = np.stack(samples)  # specimen, bank, direction, code, frequency
     means = values.mean(axis=2)
     delta = abs(means[1] - means[0])
@@ -34,7 +37,7 @@ def compare(left, right):
         writer.writerow(['khz', 'bank', 'code', 'a_re', 'a_im', 'b_re', 'b_im', 'abs_delta', 'max_repeat'])
         for k, bank in enumerate(BANKS):
             for j, m in enumerate(MARKS):
-                for code in range(128):
+                for code in range(common):
                     a, b = means[:, k, code, j]
                     writer.writerow(
                         [
@@ -58,7 +61,12 @@ def compare(left, right):
         'repeat': repeat.round(8).tolist(),
     }
     text = json.dumps(data, separators=(',', ':'), allow_nan=False).replace('<', r'\u003c')
-    page = (ROOT / 'compare.html').read_text(encoding='utf-8').replace('DATA_HERE', text)
+    page = (
+        (ROOT / 'compare.html')
+        .read_text(encoding='utf-8')
+        .replace('__LAST__', str(common - 1))
+        .replace('DATA_HERE', text)
+    )
     (out / 'index.html').write_text(page, encoding='utf-8')
     return out
 

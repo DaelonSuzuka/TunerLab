@@ -56,30 +56,41 @@ _MIXED = (
 )
 
 
-def _sweep() -> list[int]:
-    """Original 272-position forward/reverse bank log order."""
+def _sweep(bits: int = 7) -> list[int]:
+    """Bracket every 16 states with bypass, then retrace in reverse order."""
     up = [0]
-    for start in range(1, 128, 16):
-        up.extend(range(start, min(start + 16, 128)))
+    for start in range(1, 1 << bits, 16):
+        up.extend(range(start, min(start + 16, 1 << bits)))
         up.append(0)
-    result = up + up[::-1]
-    assert len(result) == 272
-    return result
+    return up + up[::-1]
 
 
-def plan(name: str) -> Iterator[tuple[str | int, int | tuple[int, int], int, int, int]]:
-    """Yield historical (bank, n, C, L, Z) tuples in stable capture order."""
+def plan(name: str, bits: int = 7) -> Iterator[tuple[str | int, int | tuple[int, int], int, int, int]]:
+    """Yield (bank, n, C, L, Z); seven-bit captures retain their exact historical order."""
+    if bits not in (7, 8):
+        raise ValueError('Expected seven or eight relay bits per bank')
     if name in ('L', 'C0', 'C1'):
         z = int(name == 'C1')
-        for n in _sweep():
+        for n in _sweep(bits):
             yield (name, n, 0 if name == 'L' else n, n if name == 'L' else 0, z)
         return
     if name in ('s21', 's11'):
+        pairs = _MIXED
+        if bits == 8:
+            pairs += ((128, 1), (1, 128), (128, 128), (255, 255), (129, 2), (2, 129), (160, 7), (7, 160), (0, 0))
         for z in (0, 1):
-            for c, l in _MIXED:
+            for c, l in pairs:
                 yield (z, (c, l), c, l, z)
         return
     raise ValueError(f'unknown plan {name!r}; choose L, C0, C1, s21, or s11')
+
+
+def quiet_detector(sample):
+    """Z-30 rfmon read: the VNA itself registers ~10 mV. Firmware RF threshold is 500 mV."""
+    import re
+
+    match = re.fullmatch(r'FWD mV: (\d+\.\d+), REF mV: (\d+\.\d+), RF_ON: 0, kHz: \d+, Q: n/a', sample)
+    return bool(match) and max(map(float, match.groups())) < 50
 
 
 def receive(signal, request, *, unkeyed=False):

@@ -30,6 +30,45 @@ class Replay(unittest.TestCase):
             ]:
                 self.assertEqual(hashlib.sha256((out / filename).read_bytes()).hexdigest(), expected)
 
+    def test_held_out_transmission(self):
+        import numpy as np
+
+        with redirect_stdout(io.StringIO()):
+            meta = analyze.manifest(RUN)
+            ratios = analyze.banks(RUN, meta)
+            checks = analyze.mixed(RUN, meta)
+        states, obs, ideal, measured = analyze.predict_mixed(ratios, checks)
+        self.assertEqual(len(states), 60)
+        self.assertTrue((states[:, :2] > 0).all())
+        j = list(analyze.FREQ).index(28_440_000)
+        # Independent AT-600 sim/validate.py output at 28.44 MHz.
+        self.assertAlmostEqual(np.median(abs(obs[:, j] - ideal[:, j])), 0.1756, places=4)
+        self.assertAlmostEqual(np.median(abs(obs[:, j] - measured[:, j])), 0.0257, places=4)
+
+    def test_z30_single_output_archive(self):
+        import numpy as np
+
+        run = ROOT / 'measurements/Z-30/2026-12-21'
+        with redirect_stdout(io.StringIO()):
+            meta = analyze.manifest(run)
+            ratios = analyze.banks(run, meta)
+            states, tx, raw = analyze.mixed(run, meta)
+        self.assertEqual(ratios.shape, (3, 2, 256, 501))
+        self.assertTrue(np.all(ratios[:, :, 255] != 1))
+        # This specimen's two commanded Z positions were nearly indistinguishable.
+        # Preserve that observation, not an expectation for future hardware.
+        pairs = [
+            {n: raw[i] for i, (_, n, c, l, z) in enumerate(states) if z == side and 0 < max(c, l) < 128 and c * l}
+            for side in (0, 1)
+        ]
+        self.assertEqual(len(pairs[0]), 30)
+        delta = np.abs([row - pairs[1][n] for n, row in pairs[0].items()])
+        self.assertAlmostEqual(np.median(delta), 0.00060828, places=7)
+        self.assertIn('topology', meta['warning'])
+        settings, obs, ideal, measured = analyze.predict_mixed(ratios, (states, tx, raw))
+        self.assertEqual(len(settings), 76)
+        self.assertTrue((np.median(abs(obs - measured), axis=0) < np.median(abs(obs - ideal), axis=0)).all())
+
     def test_second_specimen(self):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
             root = Path(tmp)

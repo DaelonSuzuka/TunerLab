@@ -1,0 +1,33 @@
+{
+  "product": "Z-30",
+  "specimen": "bench-z30-b02",
+  "firmware": "bf78ccb:dirty",
+  "processor": "18F57K42",
+  "firmware_source": "a66462be2e7b8ec3c90e95cf1c72f6bd80a8ae1e",
+  "wiring": "KC901C+ port 1 to input, single tuner output to port 2. No transmitter in RF path.",
+  "antenna": null,
+  "bank_bits": 8,
+  "instrument": {
+    "model": "KC901C+",
+    "calibration": "off",
+    "start_hz": 1840000,
+    "stop_hz": 51840000,
+    "step_hz": 100000
+  },
+  "notes": [
+    "Z-30 B02 interposer. Shell version compiled Dec 21 2026 14:44:04; firmware_source is the reported post-build PhaseTuner commit, not a binary identity.",
+    "Cal off. S21 lowlo. Each L/C pass brackets groups of 16 with same-Z bypass. Mixed s21/s11 follow capture.plan(name, 8). S11 is raw, not calibrated.",
+    "Independent 1 Mbaud debug UART A601LK7Q on Servitor Prime. Checked version and bypass before each series. Before each set: TS-480 RX via Codex, rfmon read with RF_ON low, no Q and both detectors below 50 mV (VNA stimulus is visible). Verified relays setall echo and relays read before every sweep; firmware state, not physical contacts. No antenna selector.",
+    "Each series checked bypass after VNA stop, returned local, verified RX and detector guard, then checked again after 2 s.",
+    "IMPORTANT: Z is commanded state, NOT verified topology. The 30 historical mixed pairs x 501 frequencies have median abs(S11_raw(Z0)-S11_raw(Z1)) 0.000608, vs 1.599 AT-200, 1.746 AT-600. C64 L32 at 14.14 MHz: -0.9603+0.5560j vs -0.9599+0.5561j. Both resemble series L first. Do not model two independent topologies from this run.",
+    "Z was set per block, not toggled between repeated observations at fixed nonzero L and C. These runs do not distinguish a missed latching pulse, later overwrite, or physical fault. S21 is not evidence of bank order."
+  ],
+  "sha256": {
+    "banks/L.log": "a02370f89fbb7255bf8c4a8a70e90ee25ef65315b79e2f3d838ce820a93c9828",
+    "banks/C0.log": "c1f32cd525dc14857c366cb7c09155186db6376beae4de6613c3fbac52450a47",
+    "banks/C1.log": "f0c1d17d53ae47ee339f6f0cd98edbed2610b49c77b2505195c2496827e71070",
+    "mixed/s21.log": "0d0271618d5f37a605e398bc9367f779444cbafd16eade8901280613a36a6778",
+    "mixed/s11.log": "365f425833f72c6a17fbb0a7f3511ef9e4aad95f9ad07e30bf598f588a744872"
+  },
+  "warning": "Z0 and Z1 are commanded settings. Mixed S11 shows no clear topology change on this specimen. Do not use this run as two distinct networks."
+}

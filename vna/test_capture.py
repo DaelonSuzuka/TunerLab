@@ -37,6 +37,27 @@ class PlanTests(unittest.TestCase):
             self.assertEqual([x[4] for x in steps[43:]], [1] * 43)
             self.assertEqual((steps[1][2], steps[1][3]), (0, 2))
 
+    def test_z30_sweep(self):
+        for name in ('L', 'C0', 'C1'):
+            steps = list(capture.plan(name, 8))
+            self.assertEqual(len(steps), 544)
+            self.assertEqual(steps, steps[::-1])
+            self.assertEqual([n for _, n, *_ in steps[:272] if n], list(range(1, 256)))
+        mixed = list(capture.plan('s21', 8))
+        self.assertEqual(mixed, list(capture.plan('s11', 8)))
+        self.assertEqual(len(mixed), 104)
+        for side in (0, 1):
+            rows = [(c, l) for *_, c, l, z in mixed if z == side]
+            self.assertEqual(rows[:43], list(capture._MIXED))
+            self.assertEqual(rows[-1], (0, 0))
+            self.assertIn((255, 255), rows)
+
+    def test_z30_vna_stimulus(self):
+        sample = 'FWD mV: 9.094, REF mV: 10.719, RF_ON: 0, kHz: 42418, Q: n/a'
+        self.assertTrue(capture.quiet_detector(sample))
+        for old, new in [('9.094', '50.000'), ('10.719', '50.001'), ('ON: 0', 'ON: 1'), ('n/a', '0.002')]:
+            self.assertFalse(capture.quiet_detector(sample.replace(old, new)))
+
     def test_unknown_plan_fails(self):
         with self.assertRaises(ValueError):
             list(capture.plan('other'))
