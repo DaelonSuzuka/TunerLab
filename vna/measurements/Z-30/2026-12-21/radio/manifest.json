@@ -1,0 +1,37 @@
+{
+  "product": "Z-30",
+  "specimen": "bench-z30-b02",
+  "processor": "PIC18F57K42",
+  "firmware": "78ccf41a60fe40204fcac552875226dbf8c82bc5",
+  "version": "Z-30 78ccf41\n18F57K42\nChitin v0.6.0\nCompiled on Dec 21 2026 at 17:31:52 using XC8 v2450 on daedalus",
+  "wiring": "Kenwood TS-480 (FM) -> Alpha 4510A -> Z-30 B02 in bypass -> DTS-6. Port 1 nominal 50 ohms; ports 2/3 are the nominal 15/300 ohm pair, not assigned by SWR. Alpha reference plane upstream of tuner.",
+  "controls": "CAT read back mode, carrier setting and VFO A; DTS-6 queried before key. RX, Alpha quiet, JUDI relays C0 L0 Z0 and raw RF idle checked around pulses. Physical K9 action unverified; bypass uses no C or L. TX via CAT, separate timed RX process. 30 W product; commanded at most 15 W port 1, 8 W ports 2/3.",
+  "records": "bypass.log: one JSON object per carrier including pilots, in acquisition order. start/end = host Unix seconds at CAT key/unkey. watts and hz are radio settings. alpha = daemon update frames; args[0] includes forward and reverse W, frequency MHz and swr. z30 = [request start seconds, JUDI update.rf]; fwdV/revV in mV averaged over 32 interleaved samples, freq kHz, rfOn raw comparator. matchQ = 4096*revV/fwdV or invalid 0 below 500 mV forward. JUDI shares A601LK7Q shell UART at 1 Mbaud, no trailing newline.",
+  "summary": "bypass.csv: medians per field over frames from start + 0.55 s up to end (exclusive), blank when none. run and line identify the original pass and one-based line within pass. Same row order as log. Counts are in-window, not total. Neither the time samples nor measurement planes coincide exactly.",
+  "pilots": "first and ports: 14 MHz initial power checks. After ports line 2 the RX quiet test caught an Alpha frame still decaying; confirmed RX and repeated the point in ports2 with extra settling time after unkey. ports2 includes 5 W port 2/3 checks.",
+  "bands_hz": [
+    1850000,
+    3750000,
+    7150000,
+    10120000,
+    14000200,
+    18120000,
+    21200000,
+    24940000,
+    28500000,
+    50140000
+  ],
+  "passes": {
+    "bands": "Port 1, ascending band then 5/10/15 W. Last complete carrier was 18.12 MHz 10 W. At 15 W RF request returned b'$:\"rf\"}' via the shell. The guard unkeyed; this interrupted carrier has no saved frames. RX confirmed, uptime >5 h, C0 L0 Z0, cleared partial shell line. No resets or reprogramming.",
+    "edge": "Repeat port 1 at 18.12 MHz at 5,7,8,9,10,7 W. Reverse step repeats; no cause assigned.",
+    "low": "Remaining 5 W points.",
+    "upper": "Remaining higher settings in order of increasing drive, excluding the corrupted 18.12 MHz 15 W case.",
+    "six": "Hold 50.14 MHz at 5 W for ports 1,2,3,3,2,1 to allow the Alpha frequency estimate to settle."
+  },
+  "limits": "CAT readback defines the operating frequency. Alpha frequency is filtered and can lag band changes. Z-30 kHz is a separate measured value. Use these data for in-fixture comparisons, not absolute coupler directivity or comparison with a bare load. Repeated readings of three fixed loads do not establish close-match discrimination.",
+  "selection": "87 complete carriers including repeats. Planned comparison: use bands, low, upper (69/70 cells), matching by CAT settings and port. At 5 W compare all three ports, at 8 W only ports 2 and 3. Compare median match_q vs median alpha_swr, lower is better in each case. Pilots, edge and six are independent checks, not extra votes.",
+  "observations": [
+    "All 36 planned HF load pairs agree in ordering. At 50.14 MHz ports 2 and 3 reverse at both drives. Same disagreement holding frequency fixed in both load orders (six).",
+    "At 18.12 MHz port 1, 9 to 10 W setting moves reverse 122 to 459 mV while Alpha SWR stays near 1.095. At 21.2 MHz port 1, 5 to 15 W setting moves matchQ from 467 to 1928 while Alpha SWR changes 1.046 to 1.058. Do not treat raw matchQ as calibrated SWR."
+  ]
+}
