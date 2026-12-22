@@ -1,0 +1,21 @@
+{
+  "product": "Z-30",
+  "specimen": "bench-z30-b02",
+  "processor": "PIC18F57K42",
+  "firmware": "78ccf41a60fe40204fcac552875226dbf8c82bc5",
+  "wiring": "Kenwood TS-480 (FM) -> Alpha 4510A -> Z-30 B02 in bypass -> DTS-6. Port 1 nominal 50 ohms; ports 2/3 are the nominal 15/300 ohm pair, not assigned by SWR. Alpha reference plane upstream of tuner.",
+  "version": "Z-30 78ccf41\n18F57K42\nChitin v0.6.0\nCompiled on Dec 21 2026 at 17:31:52 using XC8 v2450 on daedalus",
+  "records": "reference.log: one JSON object per carrier in acquisition order. start/end = host Unix seconds at CAT key/unkey. watts and hz are radio settings. alpha = daemon update frames; args[0] includes forward and reverse W, frequency MHz and swr. z30 = [request start seconds, JUDI update.rf]; fwdV/revV in mV averaged over 32 interleaved samples, freq kHz, rfOn raw comparator. matchQ = 4096*revV/fwdV or invalid 0 below 500 mV forward. JUDI shares A601LK7Q shell UART at 1 Mbaud, no trailing newline.",
+  "summary": "reference.csv: medians per field over frames from start + 0.55 s up to end (exclusive), blank when none. run and line identify the original pass and one-based line within pass. Same row order as log. Counts are in-window, not total. Neither the time samples nor measurement planes coincide exactly.",
+  "passes": [
+    "autoBefore",
+    "fixed4096",
+    "autoAfter"
+  ],
+  "original_hex_sha256": "c156ab7995d7c442c7754d950034fb9926ba8e181c8a273c39963b4d2a28c8bc",
+  "fixed_hex_sha256": "d64a0c5bf7db35e203060fe70633da0bf51f3a7c6ed2100eb3fbc8c6a40df36b",
+  "fixed_version": "Z-30 78ccf41:fixed4096\n18F57K42\nChitin v0.6.0\nCompiled on Dec 21 2026 at 23:28:53 using XC8 v2450 on daedalus",
+  "experiment": "Auto / fixed / auto with original HEX restored. All passes on port 1, C0 L0 Z0. Repeat 5 7 8 9 10 9 10 7 W at 18.12 MHz, then 5 10 W at 21.2 MHz. Checked RX, bypass, idle detector, Alpha quiet and CAT readback between carriers.",
+  "fixed_change": "Scratch development build from same tree with src/rf_sensor.c all four adc_read(pin) replaced by adc_convert(pin, _4096mV). 1 mV nominal LSB. Verified XC8 assembly loads scale 3 at all four calls; no adc_read in fixed map. Same 32 interleaved pairs. Removing range selection also changes acquisition timing; this test does not isolate reference gain from channel settling.",
+  "result": "At 18.12 MHz the two 9 to 10 W reverse steps were +335/+334 mV, +319/+316 mV, +326/+325 mV in pass order. The step persists without gain switching. At 9 W fixed reads around 54 mV higher reverse and 42 mV lower forward. This does not separate input settling, RF ingress or analog detector behavior."
+}
